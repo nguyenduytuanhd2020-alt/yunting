@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yunting Mou (牟韵婷)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --bg-secondary: #f6f8fa;
+            --bg-tertiary: #eaeef2;
+            --border: #d0d7de;
+            --border-light: #e5e7eb;
+            --text-primary: #1f2328;
+            --text-secondary: #656d76;
+            --text-tertiary: #8c959f;
+            --accent: #2da44e;
+            --accent-hover: #2c974b;
+            --link: #0969da;
+            --link-hover: #0550ae;
+            --calendar-0: #ebedf0;
+            --calendar-1: #9be9a8;
+            --calendar-2: #40c463;
+            --calendar-3: #30a14e;
+            --calendar-4: #216e39;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--link-hover);
+            text-decoration: underline;
+        }
+
+        /* Top nav */
+        .top-nav {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .gh-logo {
+            width: 32px;
+            height: 32px;
+            background: var(--text-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg);
+            font-size: 13px;
+            color: var(--text-secondary);
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--link);
+            box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 13px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            background: var(--bg-secondary);
+            text-decoration: none;
+        }
+
+        /* Main container */
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px;
+            display: flex;
+            gap: 24px;
+        }
+
+        /* Left sidebar */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--border-light);
+        }
+
+        .avatar-placeholder {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--calendar-1), var(--calendar-3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            color: white;
+            font-weight: 700;
+            border: 1px solid var(--border-light);
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.25;
+            margin-bottom: 2px;
+        }
+
+        .profile-username {
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+
+        .profile-chinese-name {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.25;
+            margin-bottom: 2px;
+        }
+
+        .follow-btn {
+            display: block;
+            width: 100%;
+            padding: 8px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            cursor: pointer;
+            margin-bottom: 16px;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .follow-btn:hover {
+            background: var(--bg-tertiary);
+            text-decoration: none;
+        }
+
+        .follow-btn.primary {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent-hover);
+        }
+
+        .follow-btn.primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .bio {
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .profile-details {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 16px;
+        }
+
+        .profile-details li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .profile-details .icon {
+            width: 16px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .stats-row a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .stats-row a:hover {
+            color: var(--link);
+        }
+
+        /* Right content */
+        .content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Tab nav */
+        .tab-nav {
+            display: flex;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 16px;
+            overflow-x: auto;
+        }
+
+        .tab-item {
+            padding: 8px 16px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .tab-item.active {
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom-color: #fd8c73;
+        }
+
+        .tab-item:hover {
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .tab-badge {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        /* Section title */
+        .section-title {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin: 24px 0 12px;
+        }
+
+        /* Repo card */
+        .repo-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .repo-card {
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .repo-card:hover {
+            border-color: var(--border);
+        }
+
+        .repo-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .repo-icon {
+            color: var(--text-tertiary);
+        }
+
+        .repo-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        .repo-name:hover {
+            text-decoration: underline;
+        }
+
+        .repo-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .repo-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .repo-lang {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .lang-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        /* Contribution graph */
+        .contribution-section {
+            margin-top: 24px;
+        }
+
+        .contribution-title {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .calendar-wrapper {
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .calendar-months {
+            display: flex;
+            gap: 36px;
+            font-size: 11px;
+            color: var(--text-tertiary);
+            padding-left: 32px;
+        }
+
+        .calendar-body {
+            display: flex;
+            gap: 3px;
+        }
+
+        .calendar-weekdays {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-right: 4px;
+        }
+
+        .weekday-label {
+            width: 12px;
+            height: 12px;
+            font-size: 9px;
+            color: var(--text-tertiary);
+            display: flex;
+            align-items: center;
+        }
+
+        .calendar-weeks {
+            display: flex;
+            gap: 3px;
+            overflow-x: auto;
+        }
+
+        .calendar-week {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .calendar-day {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            background: var(--calendar-0);
+        }
+
+        .calendar-day.l1 { background: var(--calendar-1); }
+        .calendar-day.l2 { background: var(--calendar-2); }
+        .calendar-day.l3 { background: var(--calendar-3); }
+        .calendar-day.l4 { background: var(--calendar-4); }
+
+        .calendar-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: var(--text-tertiary);
+        }
+
+        .calendar-legend {
+            display: flex;
+            gap: 3px;
+        }
+
+        .calendar-legend span {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            display: block;
+        }
+
+        /* Activity section */
+        .activity-section {
+            margin-top: 24px;
+        }
+
+        .activity-title {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-text {
+            font-size: 13px;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .activity-text a {
+            font-weight: 600;
+        }
+
+        .activity-time {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+                padding: 16px;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .avatar,
+            .avatar-placeholder {
+                width: 120px;
+                height: 120px;
+                font-size: 48px;
+            }
+
+            .repo-list {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <div class="gh-logo">YM</div>
+        <div class="search-box">
+            <input type="text" placeholder="Type / to search" readonly>
+        </div>
+        <div class="nav-links">
+            <a href="#">Pull requests</a>
+            <a href="#">Issues</a>
+            <a href="#">Codespaces</a>
+            <a href="#">Marketplace</a>
+            <a href="#">Explore</a>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="avatar-wrapper">
+                <div class="avatar-placeholder">YM</div>
+            </div>
+            <h1 class="profile-name">Yunting Mou</h1>
+            <div class="profile-chinese-name">牟韵婷</div>
+            <div class="profile-username">yuntingmou</div>
+            <a href="mailto:1417946801@qq.com" class="follow-btn primary">&#9993; 联系我</a>
+            <p class="bio">你好，我是 Yunting Mou（牟韵婷）。欢迎来到我的个人主页，期待与你的交流。</p>
+            <ul class="profile-details">
+                <li><span class="icon">&#127759;</span> 中国</li>
+                <li><span class="icon">&#9993;</span> <a href="mailto:1417946801@qq.com">1417946801@qq.com</a></li>
+                <li><span class="icon">&#128100;</span> @yuntingmou</li>
+            </ul>
+            <div class="stats-row">
+                <a href="#"><strong>0</strong> followers</a> ·
+                <a href="#"><strong>0</strong> following</a>
+            </div>
+        </aside>
+
+        <!-- Right Content -->
+        <main class="content">
+            <!-- Tab Navigation -->
+            <div class="tab-nav">
+                <a href="#" class="tab-item active">
+                    &#128196; Overview
+                </a>
+                <a href="#" class="tab-item">
+                    &#128450; Repositories <span class="tab-badge">0</span>
+                </a>
+                <a href="#" class="tab-item">
+                    &#128197; Projects
+                </a>
+                <a href="#" class="tab-item">
+                    &#127991; Packages
+                </a>
+            </div>
+
+            <!-- Popular Repositories -->
+            <h2 class="section-title">Popular repositories</h2>
+            <div class="repo-list">
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <span class="repo-icon">&#128187;</span>
+                        <a href="#" class="repo-name">personal-website</a>
+                    </div>
+                    <p class="repo-desc">我的个人主页网站</p>
+                    <div class="repo-meta">
+                        <span class="repo-lang"><span class="lang-dot" style="background:#e34c26"></span> HTML</span>
+                        <span>&#11088; 1</span>
+                    </div>
+                </div>
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <span class="repo-icon">&#128187;</span>
+                        <a href="#" class="repo-name">hello-world</a>
+                    </div>
+                    <p class="repo-desc">Hello World 项目</p>
+                    <div class="repo-meta">
+                        <span class="repo-lang"><span class="lang-dot" style="background:#f1e05a"></span> JavaScript</span>
+                        <span>&#11088; 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contribution Graph -->
+            <div class="contribution-section">
+                <div class="calendar-header">
+                    <span class="contribution-title">2 contributions in the last year</span>
+                </div>
+                <div class="calendar-wrapper">
+                    <div class="calendar-months">
+                        <span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+                        <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span>
+                        <span>Jun</span><span>Jul</span>
+                    </div>
+                    <div class="calendar-body">
+                        <div class="calendar-weekdays">
+                            <div class="weekday-label">Mon</div>
+                            <div class="weekday-label"></div>
+                            <div class="weekday-label">Wed</div>
+                            <div class="weekday-label"></div>
+                            <div class="weekday-label">Fri</div>
+                            <div class="weekday-label"></div>
+                            <div class="weekday-label"></div>
+                        </div>
+                        <div class="calendar-weeks" id="calendarWeeks"></div>
+                    </div>
+                    <div class="calendar-footer">
+                        <a href="#">Learn how we count contributions</a>
+                        <span>Less</span>
+                        <div class="calendar-legend">
+                            <span style="background:var(--calendar-0)"></span>
+                            <span style="background:var(--calendar-1)"></span>
+                            <span style="background:var(--calendar-2)"></span>
+                            <span style="background:var(--calendar-3)"></span>
+                            <span style="background:var(--calendar-4)"></span>
+                        </div>
+                        <span>More</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contribution Activity -->
+            <div class="activity-section">
+                <h2 class="activity-title">Contribution activity</h2>
+                <div class="activity-item">
+                    <div class="activity-icon">&#128640;</div>
+                    <div class="activity-content">
+                        <div class="activity-text">
+                            Created a <a href="#">personal-website</a> repository
+                        </div>
+                        <div class="activity-time">August 2026</div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">&#9997;</div>
+                    <div class="activity-content">
+                        <div class="activity-text">
+                            Committed to <a href="#">personal-website</a>
+                        </div>
+                        <div class="activity-time">August 2026</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Generate contribution calendar
+        const calendarWeeks = document.getElementById('calendarWeeks');
+        const levels = ['', 'l1', 'l2', 'l3', 'l4'];
+
+        for (let w = 0; w < 53; w++) {
+            const week = document.createElement('div');
+            week.className = 'calendar-week';
+            for (let d = 0; d < 7; d++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day';
+                // Random contributions with some pattern
+                const rand = Math.random();
+                if (rand > 0.85) day.classList.add('l4');
+                else if (rand > 0.7) day.classList.add('l3');
+                else if (rand > 0.5) day.classList.add('l2');
+                else if (rand > 0.3) day.classList.add('l1');
+                week.appendChild(day);
+            }
+            calendarWeeks.appendChild(week);
+        }
+    </script>
+</body>
+</html>
